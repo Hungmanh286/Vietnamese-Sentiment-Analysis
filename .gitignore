@@ -1,1 +1,11 @@
-# .env
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+# Model weights are too large for git — see README
+*.pt
+*.pth
+# Download chromedriver locally (see crawl_data/README.md)
+crawl_data/chromedriver-linux64/

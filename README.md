@@ -1,8 +1,30 @@
-## Project segmentation-analysis
+# Vietnamese Movie-Review Sentiment Analysis: PhoBERT / DistilBERT vs Bi-LSTM
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/🤗_Transformers-FFD21E)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white)
+
+Deep Learning course project (team of 5). We classify the sentiment of Vietnamese movie reviews (with a Selenium crawler for Facebook comments and a text-normalisation pipeline) and compare fine-tuned **Transformer encoders (PhoBERT, DistilBERT)** with a **bidirectional LSTM** trained from scratch.
+
+| Model | Best config | Accuracy | F1 |
+|---|---|---|---|
+| PhoBERT-base (fine-tuned) | lr 2e-5, 5 epochs, AdamW | 90.7% | 90.93% |
+| Bi-LSTM (3 layers) | batch 64, Adam, 5 epochs | 95.09% | 95.14% |
+
+📄 Full report: [docs/Sentiment_Analysis_with_Transformer_and_Bi_RNN.pdf](docs/Sentiment_Analysis_with_Transformer_and_Bi_RNN.pdf)
+
+**Repository layout:** `crawl_data/` (Selenium crawler + cleaning) · `transformer/` (fine-tuning notebooks) · `Bi_RNN/` (model, training, evaluation) · `img/` (figures) · `docs/` (reports)
+
+> Trained weights (`*.pt`) are not stored in git because of their size (~800 MB).
+
+---
+
+## Chi tiết dự án (tiếng Việt)
 
 Phân loại cảm xúc bình luận hiểu rõ hơn sự đón nhận của khán giả, hỗ trợ các nhà làm phim, nền tảng phát trực tuyến và nhà tiếp thị đưa ra quyết định (cắt, thêm suất chiếu, thực hiện các cơ hội hay chiến dịch nhanh chóng, đón đầu xu thế). Việc phân loại cảm xúc sẽ gặp 1 số vấn đề: ngôn ngữ đánh giá phim mang tính ẩn dụ cao, ngữ cảnh không rõ ràng, …
 Vì những vấn đề nêu trên, để phân loại 1 cách chính xác cần áp dụng các kỹ thuật Xử lý Ngôn ngữ Tự nhiên (NLP) tốt nhằm nắm bắt ngôn ngữ tinh tế hơn.
-![Image alt text](img/sentiment-analysis.png)
+![figure](img/sentiment-analysis.png)
 <br>
 Trong bài báo cáo, chúng em đã thực hiện phân tích và so sánh hai mô hình deep learning hiện đại là Transformer (PhoBERT, DistilBERT) và Bi-RNN (với các lớp LSTM) trong bài toán phân tích cảm xúc dựa trên đánh giá phim bằng tiếng Việt.
 
@@ -32,11 +54,11 @@ chuẩn hóa từ tiếng việt, chuẩn hóa câu, loại bỏ link, loại b�
 
   - Ta sẽ tinh chỉnh và đánh giá 2 mô hình transformers chỉ sử dụng bộ Encode với tập dữ liệu trên cho bài toán phân loại cảm xúc. 2 mô hình được sử dụng là DistilBERT-base và PhoBERT-base.
   - Phần cứng được sử dụng trong quá trình tinh chỉnh là 2 GPU T4 trên môi trường của Kaggle, các mô hình sẽ được đánh giá thông qua 2 thang đo là độ chính xác và điểm số F1 trên bộ validation.
-    ![Image alt text](img/config-tranformer.png)
+    ![figure](img/config-tranformer.png)
   - Các mô hình được tinh chỉnh với learning rate là 2e-5 trong 5 epochs, sử dụng optimizer AdamW và batch size được tùy chỉnh theo như bảng dưới đây.
-    ![Image alt text](img/result-tranformer.jpg)
+    ![figure](img/result-tranformer.jpg)
   - Sau khi tinh chỉnh, ta thấy với batch size nhỏ thì kết quả trả về chính xác hơn nhưng đồng thời thời gian huấn luyện cũng lâu hơn. Mô hình PhoBERT cho ra kết quả tốt hơn so với distilBERT là bởi PhoBERT là mô hình được pre-trained trên bộ dữ liệu tiếng Việt.Do hạn chế về tài nguyên huấn luyện nên ta chỉ có thể đánh giá 2 mô hình trên.
-    ![Image alt text](img/loss-phoBERT.png)
+    ![figure](img/loss-phoBERT.png)
 
 - Bi-RNN:
   - Tham số về mô hình :
@@ -53,10 +75,10 @@ chuẩn hóa từ tiếng việt, chuẩn hóa câu, loại bỏ link, loại b�
       - Đối với Adam : mặc định
       - Đối với SGD : thử với các learning rate khác nhau ( 0,1 ; 0,01 ; 0,001)
   - Tiến hành training bằng x 2 GPU : T4 qua 5 epoch. Kết quả của việc tuning các hyperparameter :
-    ![Image alt text](img/BiRNN-with- 2class-LSTM.png)
-    ![Image alt text](img/BiRNN-with- 3class-LSTM.png)
+    ![figure](img/BiRNN-2-layer-LSTM.png)
+    ![figure](img/BiRNN-3-layer-LSTM.png)
   - Giá trị loss tốt nhất của mô hình Bi-RNN ( batch size = 64, optimizer bằng adam)
-    ![Image alt text](img/loss-best-model-BiRNN.png)
+    ![figure](img/loss-best-model-BiRNN.png)
   - Nhận xét :
     - Khi tăng batch size lên dẫn đến thời gian training giảm
     - Tăng learning rate thì acc của mô hình tăng lên ( đối với optimizer bằng SGD)
@@ -67,7 +89,7 @@ chuẩn hóa từ tiếng việt, chuẩn hóa câu, loại bỏ link, loại b�
 
 #### Kết luận chung:
 
-![Image alt text](img/transformer-birnn.png)
+![figure](img/transformer-birnn.png)
 
 - Bi-RNN vượt trội hơn Transformer trong cả F1-Score (95,14% so với 90,93%) và Accuracy (95,09% so với 90,7%), với mức chênh lệch khoảng 4%. Điều này cho thấy Bi-RNN phù hợp hơn với bài toán với bộ dữ liệu đã cho
 - Transformer có thể chưa phát huy tối đa tiềm năng, có thể do chưa được tối ưu siêu tham số hoặc dữ liệu không đủ lớn.
