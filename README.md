@@ -1,5 +1,6 @@
 # Vietnamese Movie-Review Sentiment Analysis: PhoBERT / DistilBERT vs Bi-LSTM
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/🤗_Transformers-FFD21E)
@@ -17,6 +18,26 @@ Deep Learning course project (team of 5). We classify the sentiment of Vietnames
 **Repository layout:** `crawl_data/` (Selenium crawler + cleaning) · `transformer/` (fine-tuning notebooks) · `Bi_RNN/` (model, training, evaluation) · `img/` (figures) · `docs/` (reports)
 
 > Trained weights (`*.pt`) are not stored in git because of their size (~800 MB).
+
+## Getting started
+
+Each component has its own dependency list (Python):
+
+```bash
+# Bi-LSTM model (train / predict)
+pip install -r Bi_RNN/requirements.txt
+
+# Facebook comment crawler (Selenium)
+pip install -r crawl_data/requirements.txt
+```
+
+- **Crawler:** copy `.env.example` to `.env`, fill in the Facebook credentials, then run `python3 main.py` from `crawl_data/` (see [crawl_data/README.md](crawl_data/README.md) for the ChromeDriver setup).
+- **Bi-LSTM:** `train.py` and `evaluation/predict.py` in `Bi_RNN/` read a YAML config via `--config` (defaults: `configs/config.yml` and `configs/predict_config.yml`). These config files are not included in the repository, so you need to provide your own.
+- **Transformers:** the PhoBERT / DistilBERT fine-tuning notebooks in `transformer/` were run on Kaggle (2x T4 GPU).
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
